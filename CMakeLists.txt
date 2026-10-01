@@ -19,10 +19,7 @@ ec_build_info()            # Generate build include file (optional)
 include(ec_doxygen)
 include(ec_compiler_presets)
 
-include(CTest)
-add_custom_target(check COMMAND CTEST_OUTPUT_ON_FAILURE=true ${CMAKE_CTEST_COMMAND})
-add_custom_target(test_execs)
-add_dependencies(check test_execs)
+add_subdirectory(tests)
 
 file(GLOB PROJECT_C_FILES src/*.c)
 file(GLOB PROJECT_F_FILES src/*.F90)
@@ -43,7 +40,7 @@ set_target_properties(${PROJECT_NAME}-static ${PROJECT_NAME}-shared PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES "$<BUILD_INTERFACE:${MODULE_DIR}>;$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src/>"
     POSITION_INDEPENDENT_CODE ON
     OUTPUT_NAME tdpack)
-   
+
 set_property(TARGET ${PROJECT_NAME}-static PROPERTY INTERFACE_TDPACK_SHARED OFF)
 set_property(TARGET ${PROJECT_NAME}-shared PROPERTY INTERFACE_TDPACK_SHARED ON)
 set_property(TARGET ${PROJECT_NAME}-static APPEND PROPERTY COMPATIBLE_INTERFACE_BOOL TDPACK_SHARED)
@@ -62,6 +59,8 @@ install(TARGETS ${PROJECT_NAME}-shared
     LIBRARY       DESTINATION lib
     ARCHIVE       DESTINATION lib)
 install(FILES ${PROJECT_MODULE_FILES} DESTINATION include)
+
+install(DIRECTORY python/rpnpy_tdpack_impl DESTINATION lib/python)
 
 add_library(${PROJECT_NAME}::${PROJECT_NAME} ALIAS ${PROJECT_NAME}-static)
 
