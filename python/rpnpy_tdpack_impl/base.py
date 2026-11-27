@@ -19,7 +19,7 @@ See Also:
 
 import ctypes as _ct
 import numpy  as _np
-from rpnpy.tdpack import proto as _tp
+from rpnpy_tdpack_impl import proto as _tp
 ## from rpnpy.tdpack import const as _tc
 from rpnpy.librmn import RMNError
 

@@ -11,10 +11,10 @@
 
 
 # TODO(don't use a thing form Phil's files) This package is necessary for all rpnpy subpackages
-. ssmuse-sh -d /home/phc001/site7/ssm/rpnpy-common_1.0.0_all
+. r.load.dot /home/phc001/site7/MIG/ENV/rpnpy/4.3.0
 
 # TODO(don't use a thing form Phil's files) tdpack also uses rpnpy.librmn so
-. ssmuse-sh -x /home/phc001/Repositories/gitlab.science.gc.ca/RPN-SI/librmn/localinstall # The one that has rpnpy.librmn
+. ssmuse-sh -x /home/phc001/Repositories/gitlab.science.gc.ca/RPN-SI/librmn-rpnpy/localinstall # The one that has rpnpy.librmn
 
 # TODO(Does it make sense to assume the compiler has been loaded, we don't know
 # which one it is)
@@ -38,10 +38,10 @@ export LD_LIBRARY_PATH=${build_dir}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 
 # Run the tests if not being sourced
 if ! (return 0 2>/dev/null) ; then
-    rpnpy_librmn_dir=$(cd -P $(dirname $0)/../python/rpnpy/tdpack && pwd)
+    rpnpy_tdpack_impl_dir=$(cd -P $(dirname $0)/../python/rpnpy_tdpack_impl && pwd)
     had_failures=0
     for f in base.py const.py func.py ; do
-        file=${rpnpy_librmn_dir}/${f}
+        file=${rpnpy_tdpack_impl_dir}/${f}
         printf "Running doctests from \e[96m${f}\e[0m\n"
         if python3 ${file} ; then
             printf "\e[1;32m $f ... success\e[0m\n"
